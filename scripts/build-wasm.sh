@@ -1,10 +1,5 @@
 #!/bin/sh
-# Builds the one file a browser needs for PHP completion: the `php-lsp-wasm` reactor (wasm/), WASI,
-# no threads. The built-in classes come from the phpstorm-stubs inside it, so nothing else ships.
-#
-# Needs Rust with the wasm32-wasip1 target; no C toolchain.
-#
-#   scripts/build-wasm.sh out/
+# Builds the php-lsp-wasm reactor (wasm/README.md) into <dir>/php-lsp.wasm.
 set -eu
 out=${1:?output directory}
 

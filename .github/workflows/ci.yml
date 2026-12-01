@@ -108,9 +108,7 @@ jobs:
         env:
           RUSTFLAGS: -D warnings
 
-  # The `php-lsp-wasm` reactor (wasm/): the library's completion, hover and signature help behind a C
-  # ABI, the module a browser worker loads. It calls modules the library makes public only on wasm,
-  # so it is linted and tested on that target, its tests under wasmtime.
+  # The reactor uses modules public only on wasm, so it is linted and tested on that target.
   wasm-reactor:
     name: Reactor (wasm32-wasip1)
     runs-on: ubuntu-latest
