@@ -1194,6 +1194,7 @@ dependencies = [
  "phpdoc-parser",
  "rayon",
  "salsa",
+ "salsa-macro-rules",
  "serde",
  "serde_json",
  "serial_test",
