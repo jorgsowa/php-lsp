@@ -4,6 +4,12 @@ All notable changes to php-lsp are documented here.
 
 ## [Unreleased]
 
+## [0.34.0] — 2026-12-01
+
+### Added
+
+- **php-lsp in the browser** ([#272](https://github.com/jorgsowa/php-lsp/pull/272)): each release attaches `php-lsp.wasm`, a WASI reactor for a browser worker or any WASI host. It takes LSP messages through one `php_lsp_request` export and answers completion, hover, signature help, go to definition and document symbols for the open documents, with PHP's built-in classes and functions included. See `wasm/README.md`.
+
 ### Fixed
 
 - **More complete find references**: references now include calls through an untyped property whose class the constructor assigns (`$this->context->getAll()` after `$this->context = $context` from a `Context $context` parameter), class constants read off a receiver whose type is unknown (`$shell::VERSION`), docblock `@see`/`@uses` links (`{@see Docblock::$vectors}`, matched case-insensitively against imports), and function names passed as strings to `function_exists()`, `call_user_func()` and similar, or written as a namespaced name in any string.
