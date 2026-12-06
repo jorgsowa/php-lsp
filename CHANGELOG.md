@@ -4,15 +4,15 @@ All notable changes to php-lsp are documented here.
 
 ## [Unreleased]
 
-### Changed
-
-- **mir 0.102**: calls to functions deprecated in the target PHP version, such as `each()` on 7.2+ and `money_format()` on 7.4, are reported as `DeprecatedCall`.
-
-## [0.34.0] — 2026-12-01
+## [0.34.0] — 2026-12-06
 
 ### Added
 
 - **php-lsp in the browser** ([#272](https://github.com/jorgsowa/php-lsp/pull/272)): each release attaches `php-lsp.wasm`, a WASI reactor for a browser worker or any WASI host. It takes LSP messages through one `php_lsp_request` export and answers completion, hover, signature help, go to definition and document symbols for the open documents, with PHP's built-in classes and functions included. See `wasm/README.md`.
+
+### Changed
+
+- **mir 0.102**: calls to functions deprecated in the target PHP version, such as `each()` on 7.2+ and `money_format()` on 7.4, are reported as `DeprecatedCall`.
 
 ### Fixed
 
