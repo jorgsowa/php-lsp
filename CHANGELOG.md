@@ -4,6 +4,10 @@ All notable changes to php-lsp are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **mir 0.102**: calls to functions deprecated in the target PHP version, such as `each()` on 7.2+ and `money_format()` on 7.4, are reported as `DeprecatedCall`.
+
 ## [0.34.0] — 2026-12-01
 
 ### Added

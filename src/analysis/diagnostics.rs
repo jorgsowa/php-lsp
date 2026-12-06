@@ -93,7 +93,7 @@ pub fn merge_file_diagnostics(
     all
 }
 
-/// The document is parsed at the parser's default version, so a version gate
+/// The document is parsed at [`crate::document::ast::PARSE_VERSION`], so a version gate
 /// above it (PHP 8.6 syntax) is lifted when the workspace targets that version.
 fn supported_by_target(e: &ParseError, target: mir_analyzer::PhpVersion) -> bool {
     match e {

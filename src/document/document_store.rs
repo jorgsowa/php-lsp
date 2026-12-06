@@ -1532,6 +1532,7 @@ impl DocumentStore {
                     files,
                     include_declaration,
                     ReferenceIncludes::Plain,
+                    &mir_analyzer::IndexCancel::new(),
                 )
             },
         )?;
@@ -1576,7 +1577,9 @@ impl DocumentStore {
     ) -> Result<Vec<RefLocation>, ContentModified> {
         let raw = self.with_snapshot(
             |session| session.prepare_for_query(None),
-            |snap| snap.indexed_use_import_locations(symbol, files),
+            |snap| {
+                snap.indexed_use_import_locations(symbol, files, &mir_analyzer::IndexCancel::new())
+            },
         )?;
         Ok(self.mir_ranges_to_ref_locations(raw))
     }

@@ -53,6 +53,9 @@ impl Drop for ParsedDoc {
 unsafe impl Send for ParsedDoc {}
 unsafe impl Sync for ParsedDoc {}
 
+/// Newest released PHP: syntax above it parses with a `VersionTooLow` error the target may lift.
+pub const PARSE_VERSION: php_ast::PhpVersion = php_ast::PhpVersion::Php85;
+
 impl ParsedDoc {
     /// Parse PHP source text. Accepts `String`, `&str`, or `Arc<str>` — when
     /// the caller already holds an `Arc<str>` (e.g. the salsa `parsed_doc`
@@ -71,7 +74,8 @@ impl ParsedDoc {
             std::mem::transmute::<&bumpalo::Bump, &'static bumpalo::Bump>(arena_box.as_ref())
         };
 
-        let result = php_rs_parser::parse_arena(arena_ref, src_ref);
+        let options = php_rs_parser::ParseOptions::default().version(PARSE_VERSION);
+        let result = php_rs_parser::parse_arena_with(arena_ref, src_ref, &options);
 
         let line_starts = build_line_starts(src_ref);
 
